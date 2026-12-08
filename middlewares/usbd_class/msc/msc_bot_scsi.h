@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -90,6 +77,7 @@ extern "C" {
 #define MSC_STATE_MACHINE_STATUS         0x05
 #define MSC_STATE_MACHINE_FAILED         0x06
 #define MSC_STATE_MACHINE_IDLE           0x07
+#define MSC_STATE_MACHINE_NO_DATA        0x08
 
 #define MSC_BOT_STATE_IDLE               0x00
 #define MSC_BOT_STATE_RECOVERY           0x01
@@ -120,6 +108,10 @@ extern "C" {
 #define MEDIUM_HAVE_CHANGED              0x28
 
 #define SCSI_INQUIRY_DATA_LENGTH         36
+
+#define SCSI_MEDIUM_UNLOCKED             0x00
+#define SCSI_MEDIUM_LOCKED               0x01
+#define SCSI_MEDIUM_EJECTED              0x02
 
 /**
   * @brief typical command block description
@@ -208,6 +200,8 @@ typedef struct
 
   cbw_type cbw_struct;
   csw_type csw_struct;
+  
+  uint32_t scsi_medium_state;
 
 }msc_type;
 

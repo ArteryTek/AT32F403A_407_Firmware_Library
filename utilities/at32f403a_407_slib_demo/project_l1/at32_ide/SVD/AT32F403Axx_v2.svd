@@ -7002,7 +7002,7 @@
             <field>
               <name>OVFIEN</name>
               <description>Overflow interrupt enable</description>
-              <bitOffset>0</bitOffset>
+              <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
             <field>
@@ -7014,7 +7014,7 @@
             <field>
               <name>TSIEN</name>
               <description>Time second interrupt enable</description>
-              <bitOffset>2</bitOffset>
+              <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
           </fields>
@@ -8437,7 +8437,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit flash select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -11821,6 +11821,11 @@
         <size>0x400</size>
         <usage>registers</usage>
       </addressBlock>
+      <interrupt>
+        <name>ACC</name>
+        <description>ACC interrupt</description>
+        <value>72</value>
+      </interrupt>      
       <registers>
         <register>
           <name>STS</name>
@@ -11900,7 +11905,7 @@
           <resetValue>0x2080</resetValue>
           <fields>
             <field>
-              <name>HICKTWK</name>
+              <name>HICKTRIM</name>
               <description>Internal high-speed auto clock trimming</description>
               <access>read-only</access>
               <bitOffset>8</bitOffset>
@@ -23727,7 +23732,7 @@
               <name>CDT</name>
               <description>Common Data</description>
               <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
+              <bitWidth>8</bitWidth>
             </field>
           </fields>
         </register>
@@ -23745,6 +23750,12 @@
               <description>Reset bit</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>POLY_SIZE</name>
+              <description>Polynomial size</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>2</bitWidth>
             </field>
             <field>
               <name>REVID</name>
@@ -23772,6 +23783,23 @@
             <field>
               <name>IDT</name>
               <description>Initial Data</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>POLY</name>
+          <displayName>POLY</displayName>
+          <description>Polynomial coefficient register</description>
+          <addressOffset>0x14</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x04C11DB7</resetValue>
+          <fields>
+            <field>
+              <name>POLY</name>
+              <description>polynomial coefficient</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
             </field>
@@ -25300,6 +25328,16 @@
         <size>0x400</size>
         <usage>registers</usage>
       </addressBlock>
+      <interrupt>
+        <name>USBFS_MAPH</name>
+        <description>USBFS remap high priority interrupt</description>
+        <value>73</value>
+      </interrupt>
+      <interrupt>
+        <name>USBFS_MAPL</name>
+        <description>USBFS remap low priority interrupt</description>
+        <value>74</value>
+      </interrupt>
       <registers>
         <register>
           <name>EPT0</name>

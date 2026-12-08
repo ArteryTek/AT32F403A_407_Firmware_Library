@@ -111,6 +111,183 @@ lang=EN-US style='font-size:16.0pt;font-family:"Arial",sans-serif;color:#0070C0'
 Firmware Library</span></i></b></p>
 
 <p class=MsoNormal style='word-break:break-all'><b><span lang=EN-US
+style='font-family:"Arial",sans-serif;color:#7030A0'>V2.2.3-2026/11/16</span></b></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>1.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span lang=EN-US>CMSIS</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>Startup</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>调整</span><span lang=EN-US>_estack</span><span
+style='font-family:宋体'>的描述方式为</span><span lang=EN-US>_estack = ORIGIN(RAM) +
+LENGTH(RAM) - 4;</span></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>2.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span lang=EN-US>Drivers</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>PWC</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>用于内存屏障的</span><span lang=EN-US>__force_stores()</span><span
+style='font-family:宋体'>改由</span><span lang=EN-US>__ISB()</span><span
+style='font-family:宋体'>和</span><span lang=EN-US>__DSB()</span><span
+style='font-family:宋体'>替代，解决不同编译器下共用问题。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>USB</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>更新</span><span lang=EN-US>usb_ept_open()</span><span
+style='font-family:宋体'>函数，当设置双缓冲</span><span lang=EN-US>BULK</span><span
+style='font-family:宋体'>端点时，默认将发送长度改为</span><span lang=EN-US>0</span><span
+style='font-family:宋体'>，端点状态由</span><span lang=EN-US>NAK</span><span
+style='font-family:宋体'>改为</span><span lang=EN-US>VAILD</span><span
+style='font-family:宋体'>，</span><span lang=EN-US>TOGGLE</span><span
+style='font-family:宋体'>状态改为</span><span lang=EN-US>0</span><span
+style='font-family:宋体'>，防止端点状态和</span><span lang=EN-US>TOGGLE</span><span
+style='font-family:宋体'>状态不匹配而出现数据错误。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>EXINT</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>新增定义</span><span lang=EN-US>EXINT_TRIGGER_NONE_EDGE</span><span
+style='font-family:宋体'>，以适应软触发无边沿配置需求。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span
+style='font-family:宋体'>更新部分注释。</span></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>3.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span lang=EN-US>Middlewares</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>USB</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>更新</span><span lang=EN-US>msc class</span><span
+style='font-family:宋体'>，增加对</span><span lang=EN-US>test_unit()</span><span
+style='font-family:宋体'>和</span><span lang=EN-US>start_stop()</span><span
+style='font-family:宋体'>函数的处理，完善兼容性。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>I2C</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>修正宏定义拼写错误，</span><span lang=EN-US>I2C_MEM_ADDR_WIDIH_8</span><span
+style='font-family:宋体'>修正为</span><span lang=EN-US>I2C_MEM_ADDR_WIDTH_8</span><span
+style='font-family:宋体'>，</span><span lang=EN-US>I2C_MEM_ADDR_WIDIH_16</span><span
+style='font-family:宋体'>修正为</span><span lang=EN-US>I2C_MEM_ADDR_WIDTH_16</span><span
+style='font-family:宋体'>。</span></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>4.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span lang=EN-US>Demos</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>ADC</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>更新所有</span><span lang=EN-US>adc demo</span><span
+style='font-family:宋体'>的时钟初始化部分，将</span><span lang=EN-US>ADC</span><span
+style='font-family:宋体'>分频配置由</span><span lang=EN-US>4</span><span
+style='font-family:宋体'>分频改为</span><span lang=EN-US>6</span><span
+style='font-family:宋体'>分频，防止</span><span lang=EN-US>ADCCLK</span><span
+style='font-family:宋体'>超频。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>SDIO</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>更新所有</span><span lang=EN-US>at32_sdio.c</span><span
+style='font-family:宋体'>，完善</span><span lang=EN-US>SD ERASE</span><span
+style='font-family:宋体'>流程中发送命令</span><span lang=EN-US>CMD33</span><span
+style='font-family:宋体'>后缺失的</span><span lang=EN-US>read R1</span><span
+style='font-family:宋体'>时序，修正</span><span lang=EN-US>ERASE</span><span
+style='font-family:宋体'>操作时可能报</span><span lang=EN-US>TIMEOUT</span><span
+style='font-family:宋体'>的问题。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>I2C</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>更新所有</span><span lang=EN-US>I2C demo</span><span
+style='font-family:宋体'>中宏定义拼写错误，</span><span lang=EN-US>I2C_MEM_ADDR_WIDIH_8</span><span
+style='font-family:宋体'>修正为</span><span lang=EN-US>I2C_MEM_ADDR_WIDTH_8</span><span
+style='font-family:宋体'>，</span><span lang=EN-US>I2C_MEM_ADDR_WIDIH_16</span><span
+style='font-family:宋体'>修正为</span><span lang=EN-US>I2C_MEM_ADDR_WIDTH_16</span><span
+style='font-family:宋体'>。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>EMAC</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>更新</span><span lang=EN-US>http_server demo</span><span
+style='font-family:宋体'>，修改</span><span lang=EN-US>html_temp</span><span
+style='font-family:宋体'>数组大小由</span><span lang=EN-US>4096</span><span
+style='font-family:宋体'>改为</span><span lang=EN-US>8192</span><span
+style='font-family:宋体'>，解决因数组长度不够而导致问题。</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span lang=EN-US>Utilities</span></p>
+
+<p class=MsoListParagraph style='margin-left:63.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>w<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
+style='font-family:宋体'>更新</span><span lang=EN-US>emac_iap_demo</span><span
+style='font-family:宋体'>，修改</span><span lang=EN-US>app_led3_toggle</span><span
+style='font-family:宋体'>工程中</span><span lang=EN-US>APP_ADDRESS</span><span
+style='font-family:宋体'>地址，从</span><span lang=EN-US>0x08010000</span><span
+style='font-family:宋体'>改到</span><span lang=EN-US>0x08020000</span><span
+style='font-family:宋体'>。</span></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>5.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='font-family:宋体'>更新所有文件的</span><span lang=EN-US>License</span><span
+style='font-family:宋体'>声明。</span></p>
+
+<p class=MsoNormal style='word-break:break-all'><b><span lang=EN-US
+style='font-family:"Arial",sans-serif;color:#7030A0'>&nbsp;</span></b></p>
+
+<p class=MsoNormal style='word-break:break-all'><b><span lang=EN-US
 style='font-family:"Arial",sans-serif;color:#7030A0'>V2.2.2-2025/11/24</span></b></p>
 
 <p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
@@ -970,8 +1147,8 @@ style='font-family:宋体'>测试内容。</span></p>
 
 <p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt'><span
 lang=EN-US>2.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span><span style='font-family:宋体'>更新</span><span lang=EN-US>usb cdc
-demo</span><span style='font-family:宋体'>。</span></p>
+</span></span><span style='font-family:宋体'>更新</span><span lang=EN-US>usb cdc demo</span><span
+style='font-family:宋体'>。</span></p>
 
 <p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt'><span
 lang=EN-US>3.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

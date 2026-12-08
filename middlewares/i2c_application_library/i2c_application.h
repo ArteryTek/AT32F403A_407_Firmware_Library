@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -57,9 +44,12 @@ extern "C" {
 
 typedef enum
 {
-  I2C_MEM_ADDR_WIDIH_8                   = 0x01, /*!< memory address is 8 bit */
-  I2C_MEM_ADDR_WIDIH_16                  = 0x02, /*!< memory address is 16 bit */
+  I2C_MEM_ADDR_WIDTH_8                   = 0x01, /*!< memory address is 8 bit */
+  I2C_MEM_ADDR_WIDTH_16                  = 0x02, /*!< memory address is 16 bit */
 } i2c_mem_address_width_type;
+
+#define I2C_MEM_ADDR_WIDIH_8             I2C_MEM_ADDR_WIDTH_8
+#define I2C_MEM_ADDR_WIDIH_16            I2C_MEM_ADDR_WIDTH_16
 
 /**
   * @}

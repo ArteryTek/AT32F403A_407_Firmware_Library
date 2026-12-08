@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -111,8 +98,8 @@ i2c_status_type eeprom_ready_wait(i2c_handle_type* hi2c, uint16_t address, uint3
   *         - EE_MODE_DMA: dma mode
   * @param  mem_address_width: memory address width.
   *         this parameter can be one of the following values:
-  *         - I2C_MEM_ADDR_WIDIH_8: memory address is 8 bit 
-  *         - I2C_MEM_ADDR_WIDIH_16: memory address is 16 bit 
+  *         - I2C_MEM_ADDR_WIDTH_8: memory address is 8 bit 
+  *         - I2C_MEM_ADDR_WIDTH_16: memory address is 16 bit 
   * @param  address: eeprom address.
   * @param  mem_address: memory address.
   * @param  pdata: data buffer.
@@ -165,8 +152,8 @@ i2c_status_type eeprom_write_page(i2c_handle_type* hi2c, eeprom_mode_type mode, 
   *         - EE_MODE_DMA: dma mode
   * @param  mem_address_width: memory address width.
   *         this parameter can be one of the following values:
-  *         - I2C_MEM_ADDR_WIDIH_8: memory address is 8 bit 
-  *         - I2C_MEM_ADDR_WIDIH_16: memory address is 16 bit 
+  *         - I2C_MEM_ADDR_WIDTH_8: memory address is 8 bit 
+  *         - I2C_MEM_ADDR_WIDTH_16: memory address is 16 bit 
   * @param  address: eeprom address.
   * @param  mem_address: memory address.
   * @param  pdata: data buffer.
@@ -219,8 +206,8 @@ i2c_status_type eeprom_read_buffer(i2c_handle_type* hi2c, eeprom_mode_type mode,
   *         - EE_MODE_DMA: dma mode
   * @param  mem_address_width: memory address width.
   *         this parameter can be one of the following values:
-  *         - I2C_MEM_ADDR_WIDIH_8: memory address is 8 bit 
-  *         - I2C_MEM_ADDR_WIDIH_16: memory address is 16 bit 
+  *         - I2C_MEM_ADDR_WIDTH_8: memory address is 8 bit 
+  *         - I2C_MEM_ADDR_WIDTH_16: memory address is 16 bit 
   * @param  address: eeprom address.
   * @param  mem_address: memory address.
   * @param  pdata: data buffer.

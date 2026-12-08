@@ -79,6 +79,8 @@ p.Default, li.Default, div.Default
 	font-size:12.0pt;
 	font-family:"Calibri",sans-serif;
 	color:black;}
+.MsoChpDefault
+	{font-family:"Calibri",sans-serif;}
  /* Page Definitions */
  @page WordSection1
 	{size:595.3pt 841.9pt;
@@ -107,6 +109,55 @@ Notes for </span></i></b></p>
 <p class=MsoNormal align=center style='text-align:center;word-break:break-all'><b><i><span
 lang=EN-US style='font-size:16.0pt;font-family:"Arial",sans-serif;color:#0070C0'>AT32F403A_407
 Firmware Library Drivers</span></i></b></p>
+
+<p class=MsoNormal style='word-break:break-all'><b><span lang=EN-US
+style='font-family:"Arial",sans-serif;color:#7030A0'>V2.0.9-2026/11/16</span></b></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>1.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span lang=EN-US>PWC</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span
+style='font-family:宋体'>用于内存屏障的</span><span lang=EN-US>__force_stores()</span><span
+style='font-family:宋体'>改由</span><span lang=EN-US>__ISB()</span><span
+style='font-family:宋体'>和</span><span lang=EN-US>__DSB()</span><span
+style='font-family:宋体'>替代，解决不同编译器下共用问题。</span></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>2.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span lang=EN-US>USB</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span
+style='font-family:宋体'>更新</span><span lang=EN-US>usb_ept_open()</span><span
+style='font-family:宋体'>函数，当设置双缓冲</span><span lang=EN-US>BULK</span><span
+style='font-family:宋体'>端点时，默认将发送长度改为</span><span lang=EN-US>0</span><span
+style='font-family:宋体'>，端点状态由</span><span lang=EN-US>NAK</span><span
+style='font-family:宋体'>改为</span><span lang=EN-US>VAILD</span><span
+style='font-family:宋体'>，</span><span lang=EN-US>TOGGLE</span><span
+style='font-family:宋体'>状态改为</span><span lang=EN-US>0</span><span
+style='font-family:宋体'>，防止端点状态和</span><span lang=EN-US>TOGGLE</span><span
+style='font-family:宋体'>状态不匹配而出现数据错误。</span></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>3.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span lang=EN-US>EXINT</span></p>
+
+<p class=MsoListParagraph style='margin-left:42.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US style='font-family:Wingdings'>l<span
+style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span
+style='font-family:宋体'>新增定义</span><span lang=EN-US>EXINT_TRIGGER_NONE_EDGE</span><span
+style='font-family:宋体'>，以适应软触发无边沿配置需求。</span></p>
+
+<p class=MsoListParagraph style='margin-left:21.0pt;text-indent:-21.0pt;
+word-break:break-all'><span lang=EN-US>4.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><span style='font-family:宋体'>更新部分注释。</span></p>
+
+<p class=MsoNormal style='word-break:break-all'><b><span lang=EN-US
+style='font-family:"Arial",sans-serif;color:#7030A0'>&nbsp;</span></b></p>
 
 <p class=MsoNormal style='word-break:break-all'><b><span lang=EN-US
 style='font-family:"Arial",sans-serif;color:#7030A0'>V2.0.8-2025/11/24</span></b></p>

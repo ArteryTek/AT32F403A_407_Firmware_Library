@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: BSD-3-Clause
   *
   **************************************************************************
   */
@@ -193,26 +180,30 @@ void usb_ept_open(usbd_type *usbx, usb_ept_info *ept_info)
         /* set in endpoint offset address0 and address1 */
         USB_SET_DOUBLE_BUFF0_ADDRESS(ept_info->eptn, ept_info->tx_addr);
         USB_SET_DOUBLE_BUFF1_ADDRESS(ept_info->eptn, ept_info->rx_addr);
+        
+        /* clear buffer to 0 */
+        USB_SET_EPT_DOUBLE_BUF0_LEN(ept_info->eptn, 0, DATA_TRANS_IN);
+        USB_SET_EPT_DOUBLE_BUF1_LEN(ept_info->eptn, 0, DATA_TRANS_IN);
 
         /* clear in and out data toggle */
         USB_CLEAR_TXDTS(ept_info->eptn);
         USB_CLEAR_RXDTS(ept_info->eptn);
-
-        /* toggle rx data toggle flag */
-        USB_TOGGLE_RXDTS(ept_info->eptn);
 
         /* set endpoint reception status: disable */
         USB_SET_RXSTS(ept_info->eptn, USB_RX_DISABLE);
         
         if(ept_info->trans_type == EPT_ISO_TYPE)
         {
+          /* toggle rx data toggle flag */
+          USB_TOGGLE_RXDTS(ept_info->eptn);
+
           /* set endpoint transmision status: disable */
           USB_SET_TXSTS(ept_info->eptn, USB_TX_DISABLE);
         }
         else
         {
-          /* set endpoint transmision status: nak */
-          USB_SET_TXSTS(ept_info->eptn, USB_TX_NAK);
+          /* set endpoint transmision status: valid */
+          USB_SET_TXSTS(ept_info->eptn, USB_TX_VALID);
         }
       }
   }
